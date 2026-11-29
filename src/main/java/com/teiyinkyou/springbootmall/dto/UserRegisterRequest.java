@@ -1,10 +1,12 @@
 package com.teiyinkyou.springbootmall.dto;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class UserRegisterRequest {
 
     @NotBlank
+    @Email  //檢查Email格式用註解
     private String email;
 
     @NotBlank
