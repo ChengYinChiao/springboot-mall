@@ -1,3 +1,4 @@
+-- schema.sql 放Table相關的 sql 語法
 -- 記得確認Table是否已存在，避免重複創建
 CREATE TABLE IF NOT EXISTS product
 (
@@ -11,3 +12,12 @@ CREATE TABLE IF NOT EXISTS product
     created_date       TIMESTAMP    NOT NULL,
     last_modified_date TIMESTAMP    NOT NULL
     );
+
+CREATE TABLE IF NOT EXISTS "user"
+(
+    user_id            INT          NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    email              VARCHAR(256) NOT NULL UNIQUE,
+    password           VARCHAR(256) NOT NULL,
+    created_date       TIMESTAMP    NOT NULL,
+    last_modified_date TIMESTAMP    NOT NULL
+);
