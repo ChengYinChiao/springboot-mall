@@ -4,6 +4,7 @@ import com.teiyinkyou.springbootmall.dao.OrderDao;
 import com.teiyinkyou.springbootmall.dao.ProductDao;
 import com.teiyinkyou.springbootmall.dto.BuyItem;
 import com.teiyinkyou.springbootmall.dto.CreateOrderRequest;
+import com.teiyinkyou.springbootmall.model.Order;
 import com.teiyinkyou.springbootmall.model.OrderItem;
 import com.teiyinkyou.springbootmall.model.Product;
 import com.teiyinkyou.springbootmall.service.OrderService;
@@ -22,6 +23,19 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private ProductDao productDao;
+
+    public Order getOrderById(Integer orderId) {
+        // 取得 Order table 中的數據
+        Order order = orderDao.getOrderById(orderId);
+
+        // 取得 Order_item table 中的數據
+        List<OrderItem> orderItemList = orderDao.getOrderItemsByOrderId(orderId);
+
+        // 設定訂單的商品資訊
+        order.setOrderItemList(orderItemList);
+
+        return order;
+    }
 
     // 加上 @Transactional 註解確保兩張Table同時新增成功或失敗
     @Transactional

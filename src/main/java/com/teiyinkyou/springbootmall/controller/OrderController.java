@@ -1,6 +1,7 @@
 package com.teiyinkyou.springbootmall.controller;
 
 import com.teiyinkyou.springbootmall.dto.CreateOrderRequest;
+import com.teiyinkyou.springbootmall.model.Order;
 import com.teiyinkyou.springbootmall.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,9 @@ public class OrderController {
 
         Integer orderId = orderService.createOrder(userId, createOrderRequest);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(orderId);
+        // 取得整筆訂單的數據返回給前端
+        Order order = orderService.getOrderById(orderId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(order);
     }
 }
