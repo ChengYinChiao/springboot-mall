@@ -1,11 +1,16 @@
 package com.teiyinkyou.springbootmall.dao;
 
+import com.teiyinkyou.springbootmall.dto.OrderQueryParams;
 import com.teiyinkyou.springbootmall.model.Order;
 import com.teiyinkyou.springbootmall.model.OrderItem;
 
 import java.util.List;
 
 public interface OrderDao {
+
+    Integer countOrder(OrderQueryParams orderQueryParams);
+
+    List<Order> getOrders(OrderQueryParams orderQueryParams);
 
     Order getOrderById(Integer orderId);
 

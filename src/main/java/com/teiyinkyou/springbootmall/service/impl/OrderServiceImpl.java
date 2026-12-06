@@ -5,6 +5,7 @@ import com.teiyinkyou.springbootmall.dao.ProductDao;
 import com.teiyinkyou.springbootmall.dao.UserDao;
 import com.teiyinkyou.springbootmall.dto.BuyItem;
 import com.teiyinkyou.springbootmall.dto.CreateOrderRequest;
+import com.teiyinkyou.springbootmall.dto.OrderQueryParams;
 import com.teiyinkyou.springbootmall.model.Order;
 import com.teiyinkyou.springbootmall.model.OrderItem;
 import com.teiyinkyou.springbootmall.model.Product;
@@ -34,6 +35,26 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private UserDao userDao;
+
+
+    @Override
+    public Integer countOrder(OrderQueryParams orderQueryParams) {
+        return orderDao.countOrder(orderQueryParams);
+    }
+
+    @Override
+    public List<Order> getOrders(OrderQueryParams orderQueryParams) {
+        List<Order> orderList = orderDao.getOrders(orderQueryParams);
+
+        for (Order order : orderList) {
+            List<OrderItem> orderItemList = orderDao.getOrderItemsByOrderId(order.getOrderId());
+
+            order.setOrderItemList(orderItemList);
+        }
+
+        return orderList;
+    }
+
 
     public Order getOrderById(Integer orderId) {
         // 取得 Order table 中的數據
